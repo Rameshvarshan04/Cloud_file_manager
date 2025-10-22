@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Search Files</h3>
+  <form method="get" class="mb-4">
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <input type="text" name="q" placeholder="Filename" class="form-control">
+      </div>
+      <div class="col-md-4 mb-2">
+        <select name="type" class="form-control">
+          <option value="">All Types</option>
+          <option value="pdf">PDF</option>
+          <option value="image">Image</option>
+          <option value="doc">Document</option>
+        </select>
+      </div>
+      <div class="col-md-2 mb-2">
+        <button type="submit" class="btn btn-success w-100">Search</button>
+      </div>
+    </div>
+  </form>
+
+  <h4>Results</h4>
+  <ul class="list-group">
+    {% for file in files %}
+    <li class="list-group-item">{{ file.file_name }} ({{ file.file_type }})</li>
+    {% empty %}
+    <li class="list-group-item">No matching files found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

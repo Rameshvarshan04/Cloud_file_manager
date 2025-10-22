@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Welcome, {{ user.username }}</h2>
+
+  <!-- Quota Usage -->
+<div class="mb-4">
+  <label>Storage Usage:</label>
+  <div class="progress">
+    <div class="progress-bar bg-info" role="progressbar"
+         style="width: {{ percent_used }}%;"
+         title="Used: {{ quota.used_storage_mb|floatformat:2 }} MB of {{ quota.max_storage_mb }} MB">
+      {{ quota.used_storage_mb|floatformat:2 }} / {{ quota.max_storage_mb }} MB
+    </div>
+  </div>
+</div>
+
+  <!-- File Cards -->
+  <div class="row">
+    {% for file in files %}
+    <div class="col-sm-12 col-md-6 col-lg-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ file.file_name }}</h5>
+          <p class="card-text">
+            <strong>Type:</strong> {{ file.file_type }}<br>
+            <strong>Size:</strong> {{ file.file_size_mb|floatformat:2 }} MB<br>
+            <strong>Uploaded:</strong> {{ file.uploaded_at|date:"M d, Y H:i" }}
+          </p>
+          <a href="{{ file.s3_url }}" class="btn btn-primary btn-sm">Download</a>
+          <a href="{% url 'rename_file' file.id %}" class="btn btn-warning btn-sm">Rename</a>
+          <a href="{% url 'delete_file' file.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No files uploaded yet.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Recent Activity Logs -->
+  <div class="mt-5">
+    <h4>Recent Activity</h4>
+    <ul class="list-group">
+      {% for log in logs %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ log.timestamp|date:"M d, Y H:i" }} — {{ log.action|title }} — {{ log.file_name }}
+      </li>
+      {% empty %}
+      <li class="list-group-item">No recent activity.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
